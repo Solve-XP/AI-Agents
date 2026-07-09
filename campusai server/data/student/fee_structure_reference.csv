@@ -1,0 +1,4 @@
+department,semester,academic_year,tuition_fee,exam_fee,hostel_fee,library_fee,total_fee,due_date
+CSE,5,2026-27,65000,3000,28000,1500,97500,2026-07-31
+ECE,5,2026-27,60000,3000,28000,1500,92500,2026-07-31
+MECH,5,2026-27,58000,3000,28000,1500,90500,2026-07-31

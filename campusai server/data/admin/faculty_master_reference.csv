@@ -1,0 +1,4 @@
+employee_code,name,email,department_code,designation,specialization
+FAC-CSE-01,Dr. Rohan Mehta,rohan.mehta@gitc.edu,CSE,Professor,Operating Systems
+FAC-CSE-02,Dr. Ananya Iyer,ananya.iyer@gitc.edu,CSE,Associate Professor,Data Structures
+FAC-ECE-01,Dr. Vikram Rao,vikram.rao@gitc.edu,ECE,Professor,Embedded Systems

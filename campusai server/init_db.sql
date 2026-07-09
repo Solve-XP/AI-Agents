@@ -1,0 +1,33 @@
+-- ---------------------------------------------------------------------------
+-- CampusAI — Database Initialization Script
+-- ---------------------------------------------------------------------------
+-- Run this ONCE, as a PostgreSQL superuser, against a fresh database before
+-- starting the application. It enables the pgvector extension, which requires
+-- superuser privileges and therefore cannot be created by the application's
+-- own (non-superuser) database role at runtime.
+--
+-- Usage:
+--   psql -U postgres -d campusai -f init_db.sql
+--
+-- When using docker-compose (see docker-compose.yml), this script is mounted
+-- into /docker-entrypoint-initdb.d/ and runs automatically on first container
+-- startup.
+--
+-- All application tables (departments, students, faculty, subjects, marks,
+-- attendance, fees, notices, calendar, timetable, assignments, study
+-- materials, companies, placement drives, eligibility, interviews, placement
+-- documents, documents, document_embeddings, conversation_history) are
+-- created by SQLAlchemy's `Base.metadata.create_all()` via `app.database.init_db()`
+-- the first time the application starts — NOT by this script. This script's
+-- only job is the extension, which SQLAlchemy cannot create without
+-- superuser rights.
+-- ---------------------------------------------------------------------------
+
+CREATE EXTENSION IF NOT EXISTS vector;
+
+-- Optional: grant the application role full rights on the public schema,
+-- useful when the app's DB user is created separately from the DB owner.
+-- Uncomment and adjust the role name if needed:
+-- GRANT ALL ON SCHEMA public TO campusai;
+-- GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO campusai;
+-- ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO campusai;

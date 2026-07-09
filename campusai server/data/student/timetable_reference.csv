@@ -1,0 +1,6 @@
+department,semester,day,period,start_time,end_time,subject
+CSE,5,Monday,1,09:00,09:50,Operating Systems
+CSE,5,Monday,2,09:50,10:40,Data Structures & Algorithms
+CSE,5,Tuesday,1,09:00,09:50,Database Management Systems
+CSE,5,Wednesday,3,10:50,11:40,Computer Networks
+CSE,5,Thursday,1,09:00,09:50,Operating Systems Lab

@@ -1,0 +1,5 @@
+company,role,package_lpa,min_cgpa,max_backlogs,eligible_departments,min_semester
+NimbusTech Solutions,Software Engineer,12.5,7.0,0,"CSE,ECE",6
+Vertex Analytics,Data Analyst,9.0,6.5,1,"CSE,MECH",6
+OrbitalWorks Robotics,Embedded Systems Engineer,10.0,7.0,0,"ECE,MECH",6
+Cascade Financial Systems,Associate Software Developer,8.5,6.0,2,"CSE,ECE,MECH",6

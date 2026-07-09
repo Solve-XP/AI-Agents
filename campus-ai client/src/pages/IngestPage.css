@@ -1,0 +1,24 @@
+.ingest-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.ingest-main {
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 40px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ingest-page-header { display: flex; flex-direction: column; gap: 8px; }
+.ingest-page-title  { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+.ingest-page-sub    { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+@media (max-width: 640px) {
+  .ingest-main { padding: 24px 16px 48px; }
+}
