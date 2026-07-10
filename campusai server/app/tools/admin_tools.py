@@ -26,7 +26,18 @@ def create_student_tool(db: Session, params: dict) -> dict:
         phone=params.get("phone"),
         guardian_name=params.get("guardian_name"),
     )
-    return {"status": "created", "student_id": student.id}
+    department = university_repo.get_department_by_id(db, student.department_id)
+    return {
+        "status": "created",
+        "student_id": student.id,
+        "roll_number": student.roll_number,
+        "name": student.name,
+        "email": student.email,
+        "department": department.name if department else None,
+        "department_code": department.code if department else None,
+        "semester": student.semester,
+        "year_of_admission": student.year_of_admission,
+    }
 
 
 def create_faculty_tool(db: Session, params: dict) -> dict:
@@ -40,7 +51,17 @@ def create_faculty_tool(db: Session, params: dict) -> dict:
         is_hod=params.get("is_hod", False),
         specialization=params.get("specialization"),
     )
-    return {"status": "created", "faculty_id": faculty.id}
+    department = university_repo.get_department_by_id(db, faculty.department_id)
+    return {
+        "status": "created",
+        "faculty_id": faculty.id,
+        "employee_code": faculty.employee_code,
+        "name": faculty.name,
+        "email": faculty.email,
+        "department": department.name if department else None,
+        "department_code": department.code if department else None,
+        "designation": faculty.designation,
+    }
 
 
 def bulk_import_students_tool(db: Session, params: dict) -> dict:

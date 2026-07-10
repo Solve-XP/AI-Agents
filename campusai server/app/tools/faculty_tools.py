@@ -19,7 +19,19 @@ def enter_marks_tool(db: Session, params: dict) -> dict:
         max_marks=params.get("max_marks", 100),
         entered_by_faculty_id=params["faculty_id"],
     )
-    return {"status": "recorded", "mark_id": mark.id}
+    student = university_repo.get_student_by_id(db, params["student_id"])
+    subject = university_repo.get_subject_by_id(db, params["subject_id"])
+    return {
+        "status": "recorded",
+        "mark_id": mark.id,
+        "student_roll_number": student.roll_number if student else None,
+        "student_name": student.name if student else None,
+        "subject": subject.name if subject else None,
+        "subject_code": subject.code if subject else None,
+        "exam_type": mark.exam_type,
+        "marks_obtained": float(mark.marks_obtained),
+        "max_marks": float(mark.max_marks),
+    }
 
 
 def mark_attendance_tool(db: Session, params: dict) -> dict:
@@ -31,7 +43,17 @@ def mark_attendance_tool(db: Session, params: dict) -> dict:
         status=params["status"],
         marked_by_faculty_id=params["faculty_id"],
     )
-    return {"status": "recorded", "attendance_id": record.id}
+    student = university_repo.get_student_by_id(db, params["student_id"])
+    subject = university_repo.get_subject_by_id(db, params["subject_id"])
+    return {
+        "status": "recorded",
+        "attendance_id": record.id,
+        "student_roll_number": student.roll_number if student else None,
+        "student_name": student.name if student else None,
+        "subject": subject.name if subject else None,
+        "date": str(record.date),
+        "attendance_status": record.status,
+    }
 
 
 def bulk_mark_attendance_tool(db: Session, params: dict) -> dict:
@@ -53,7 +75,15 @@ def create_assignment_tool(db: Session, params: dict) -> dict:
         due_date=dt.date.fromisoformat(params["due_date"]),
         created_by_faculty_id=params["faculty_id"],
     )
-    return {"status": "created", "assignment_id": assignment.id}
+    subject = university_repo.get_subject_by_id(db, params["subject_id"])
+    return {
+        "status": "created",
+        "assignment_id": assignment.id,
+        "title": assignment.title,
+        "subject": subject.name if subject else None,
+        "subject_code": subject.code if subject else None,
+        "due_date": str(assignment.due_date),
+    }
 
 
 def upload_study_material_tool(db: Session, params: dict) -> dict:

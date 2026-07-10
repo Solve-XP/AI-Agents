@@ -2,12 +2,8 @@
 from __future__ import annotations
 
 from app.agents.base_agent import BaseAgent, IntentRule
-from app.agents.nlu_utils import merged
+from app.agents.nlu_utils import build_params
 from app.agents.prompts.admin_prompt import ADMIN_AGENT_PROMPT
-
-
-def _context_only(message: str, context: dict) -> dict:
-    return merged(message, context)
 
 
 class AdminAgent(BaseAgent):
@@ -17,13 +13,58 @@ class AdminAgent(BaseAgent):
     system_prompt = ADMIN_AGENT_PROMPT
 
     intent_rules = [
-        IntentRule("create_department", ["create department", "new department", "add department"], "create_department", _context_only),
-        IntentRule("create_student", ["create student", "add student", "new student", "register student"], "create_student", _context_only),
-        IntentRule("create_faculty", ["create faculty", "add faculty", "new faculty", "hire faculty"], "create_faculty", _context_only),
-        IntentRule("bulk_students", ["bulk import students", "import students", "upload students"], "bulk_import_students", _context_only),
-        IntentRule("bulk_faculty", ["bulk import faculty", "import faculty", "upload faculty"], "bulk_import_faculty", _context_only),
-        IntentRule("fee_structure", ["fee structure", "set fees", "define fees"], "create_fee_structure", _context_only),
-        IntentRule("post_notice", ["post notice", "university notice", "announce to all"], "post_university_notice", _context_only),
-        IntentRule("calendar_event", ["add calendar event", "add holiday", "add exam date", "calendar entry"], "create_calendar_event", _context_only),
-        IntentRule("list_departments", ["list departments", "all departments", "show departments"], "list_departments", _context_only),
+        IntentRule(
+            "create_department",
+            ["create department", "new department", "add department"],
+            "create_department",
+            build_params,
+        ),
+        IntentRule(
+            "create_student",
+            ["create student", "add student", "new student", "register student", "enroll student", "admit student"],
+            "create_student",
+            build_params,
+        ),
+        IntentRule(
+            "create_faculty",
+            ["create faculty", "add faculty", "new faculty", "hire faculty", "onboard faculty"],
+            "create_faculty",
+            build_params,
+        ),
+        IntentRule(
+            "bulk_students",
+            ["bulk import students", "import students", "upload students", "bulk add students"],
+            "bulk_import_students",
+            build_params,
+        ),
+        IntentRule(
+            "bulk_faculty",
+            ["bulk import faculty", "import faculty", "upload faculty", "bulk add faculty"],
+            "bulk_import_faculty",
+            build_params,
+        ),
+        IntentRule(
+            "fee_structure",
+            ["fee structure", "set fees", "define fees", "update fee structure"],
+            "create_fee_structure",
+            build_params,
+        ),
+        IntentRule(
+            "post_notice",
+            ["post notice", "university notice", "announce to all", "broadcast notice"],
+            "post_university_notice",
+            build_params,
+        ),
+        IntentRule(
+            "calendar_event",
+            ["add calendar event", "add holiday", "add exam date", "calendar entry", "academic calendar update"],
+            "create_calendar_event",
+            build_params,
+        ),
+        IntentRule(
+            "list_departments",
+            ["list departments", "all departments", "show departments"],
+            "list_departments",
+            build_params,
+        ),
     ]

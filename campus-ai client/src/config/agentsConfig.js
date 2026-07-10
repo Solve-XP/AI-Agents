@@ -43,6 +43,8 @@ Optional additional keys
       type: 'number',
     },
     examplePrompts: [
+      'Explain the Faculty Handbook',
+      'What are the attendance guidelines?',
     ],
     contextHelp: `Identity field
   • faculty_id — numeric faculty ID

@@ -3,6 +3,9 @@ Placement repository.
 
 Owns all SQLAlchemy queries for Training & Placement Agent data:
 companies, drives, eligibility rules, interviews, placement documents.
+Company name lookups are case-insensitive with a partial-match fallback
+so a short natural-language mention (e.g. "Infosys") can resolve to a
+longer registered company name.
 """
 from __future__ import annotations
 
@@ -30,7 +33,18 @@ class PlacementRepository:
         return company
 
     def get_company_by_name(self, db: Session, name: str) -> Company | None:
-        return db.execute(select(Company).where(Company.name == name)).scalar_one_or_none()
+        exact = db.execute(select(Company).where(Company.name.ilike(name))).scalar_one_or_none()
+        if exact:
+            return exact
+        # Fall back to a partial, case-insensitive match so a short natural
+        # -language mention like "Infosys" can still resolve to a company
+        # named "Infosys Solutions Pvt Ltd" in the database.
+        return db.execute(
+            select(Company).where(Company.name.ilike(f"%{name}%"))
+        ).scalars().first()
+
+    def get_company_by_id(self, db: Session, company_id: int) -> Company | None:
+        return db.get(Company, company_id)
 
     # ---------------------------------------------------------------- Drives
     def list_drives(self, db: Session, status: str | None = None) -> list[PlacementDrive]:

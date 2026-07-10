@@ -7,6 +7,10 @@ notices, calendar, timetable, assignments, study materials). No
 business logic here — only data access. Business logic belongs in
 app.services.* consumers (the tool layer calls this repo directly
 since the logic is simple CRUD for this POC).
+
+Identifier lookups (roll number, employee code, department code, subject
+code) are case-insensitive so natural-language input like "cse2201" or
+"cse" resolves the same as "CSE2201" / "CSE".
 """
 from __future__ import annotations
 
@@ -36,7 +40,7 @@ class UniversityRepository:
     # ---------------------------------------------------------------- Students
     def get_student_by_roll(self, db: Session, roll_number: str) -> Student | None:
         return db.execute(
-            select(Student).where(Student.roll_number == roll_number)
+            select(Student).where(Student.roll_number.ilike(roll_number))
         ).scalar_one_or_none()
 
     def get_student_by_id(self, db: Session, student_id: int) -> Student | None:
@@ -73,7 +77,7 @@ class UniversityRepository:
     # ---------------------------------------------------------------- Faculty
     def get_faculty_by_code(self, db: Session, employee_code: str) -> Faculty | None:
         return db.execute(
-            select(Faculty).where(Faculty.employee_code == employee_code)
+            select(Faculty).where(Faculty.employee_code.ilike(employee_code))
         ).scalar_one_or_none()
 
     def get_faculty_by_id(self, db: Session, faculty_id: int) -> Faculty | None:
@@ -100,7 +104,7 @@ class UniversityRepository:
     # ------------------------------------------------------------ Departments
     def get_department_by_code(self, db: Session, code: str) -> Department | None:
         return db.execute(
-            select(Department).where(Department.code == code)
+            select(Department).where(Department.code.ilike(code))
         ).scalar_one_or_none()
 
     def get_department_by_id(self, db: Session, department_id: int) -> Department | None:
@@ -117,7 +121,10 @@ class UniversityRepository:
 
     # ---------------------------------------------------------------- Subjects
     def get_subject_by_code(self, db: Session, code: str) -> Subject | None:
-        return db.execute(select(Subject).where(Subject.code == code)).scalar_one_or_none()
+        return db.execute(select(Subject).where(Subject.code.ilike(code))).scalar_one_or_none()
+
+    def get_subject_by_id(self, db: Session, subject_id: int) -> Subject | None:
+        return db.get(Subject, subject_id)
 
     def list_subjects(
         self, db: Session, department_id: int | None = None, semester: int | None = None

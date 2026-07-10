@@ -65,8 +65,11 @@ def academic_calendar_tool(db: Session, params: dict) -> dict:
 
 
 def calculator_tool(db: Session, params: dict) -> dict:
-    """Evaluate an arithmetic expression or compute GPA/percentage/attendance."""
+    """Evaluate an arithmetic expression (natural language or symbolic) or compute GPA/percentage/attendance."""
     mode = params.get("mode", "expression")
+    if mode == "natural_language":
+        value = calculator_service.parse_natural_language(params["expression"])
+        return {"result": value}
     if mode == "expression":
         value = calculator_service.safe_eval(params["expression"])
         return {"result": value}
@@ -107,7 +110,7 @@ def register_shared_tools() -> None:
     tool_registry.register(
         Tool(
             name="calculator",
-            description="Perform arithmetic, percentage, GPA, or attendance calculations.",
+            description="Perform arithmetic (including natural language), percentage, GPA, or attendance calculations.",
             owner="shared",
             func=calculator_tool,
         )

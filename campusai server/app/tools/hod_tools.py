@@ -20,7 +20,18 @@ def create_timetable_entry_tool(db: Session, params: dict) -> dict:
         faculty_id=params["faculty_id"],
         room=params["room"],
     )
-    return {"status": "created", "timetable_id": entry.id}
+    subject = university_repo.get_subject_by_id(db, params["subject_id"])
+    faculty = university_repo.get_faculty_by_id(db, params["faculty_id"])
+    return {
+        "status": "created",
+        "timetable_id": entry.id,
+        "day": entry.day_of_week,
+        "period": entry.period_number,
+        "time": f"{entry.start_time}-{entry.end_time}",
+        "subject": subject.name if subject else None,
+        "faculty": faculty.name if faculty else None,
+        "room": entry.room,
+    }
 
 
 def get_department_timetable_tool(db: Session, params: dict) -> dict:
@@ -64,7 +75,13 @@ def post_department_notice_tool(db: Session, params: dict) -> dict:
         department_id=params["department_id"],
         posted_by_role="hod",
     )
-    return {"status": "posted", "notice_id": notice.id}
+    department = university_repo.get_department_by_id(db, params["department_id"])
+    return {
+        "status": "posted",
+        "notice_id": notice.id,
+        "title": notice.title,
+        "department": department.name if department else None,
+    }
 
 
 def department_report_tool(db: Session, params: dict) -> dict:

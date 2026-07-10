@@ -291,18 +291,4 @@
   Agent instantly appears in the Director Agent's KPI dashboard and can
   immediately have marks entered by the Faculty Agent.
 
-  ---
-
-  ## 8. Adding Authentication Later
-
-  This POC is intentionally authentication-free. Because the FastAPI routes,
-  workflow engine, tools, services, and repositories are fully decoupled, adding
-  authentication later only requires:
-  1. Adding an auth dependency/middleware in `app/api/*` (e.g. verifying a JWT
-    and injecting `current_user`).
-  2. Passing the resolved identity into the existing `context` dict already
-    accepted by `/chat` and `/chat/stream` (e.g. auto-filling `student_id` or
-    `faculty_id` instead of requiring the caller to supply it).
-
-  No changes are required to agents, tools, services, repositories, or the
-  workflow engine.
+  
